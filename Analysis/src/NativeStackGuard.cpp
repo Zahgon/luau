@@ -20,30 +20,13 @@ namespace Luau
 NativeStackGuard::NativeStackGuard()
     : high(0)
     , low(0)
-{
-    GetCurrentThreadStackLimits((PULONG_PTR)&low, (PULONG_PTR)&high);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool NativeStackGuard::isOk() const
-{
-    if (FInt::LuauStackGuardThreshold <= 0)
-        return true;
-
-    const uintptr_t sp = uintptr_t(_AddressOfReturnAddress());
-
-    const uintptr_t remaining = sp - low;
-
-    return remaining > uintptr_t(FInt::LuauStackGuardThreshold);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 uintptr_t getStackAddressSpaceSize()
-{
-    uintptr_t low = 0;
-    uintptr_t high = 0;
-    GetCurrentThreadStackLimits((PULONG_PTR)&low, (PULONG_PTR)&high);
-
-    return high - low;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau
 
@@ -57,32 +40,13 @@ namespace Luau
 NativeStackGuard::NativeStackGuard()
     : high(0)
     , low(0)
-{
-    pthread_t self = pthread_self();
-    char* addr = static_cast<char*>(pthread_get_stackaddr_np(self));
-    size_t size = pthread_get_stacksize_np(self);
-
-    low = uintptr_t(addr - size);
-    high = uintptr_t(addr);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool NativeStackGuard::isOk() const
-{
-    if (FInt::LuauStackGuardThreshold <= 0)
-        return true;
-
-    const uintptr_t sp = uintptr_t(__builtin_frame_address(0));
-
-    const uintptr_t remaining = sp - low;
-
-    return remaining > uintptr_t(FInt::LuauStackGuardThreshold);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 uintptr_t getStackAddressSpaceSize()
-{
-    pthread_t self = pthread_self();
-    return pthread_get_stacksize_np(self);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau
 
@@ -95,20 +59,13 @@ namespace Luau
 NativeStackGuard::NativeStackGuard()
     : high(0)
     , low(0)
-{
-    (void)low;
-    (void)high;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool NativeStackGuard::isOk() const
-{
-    return true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 uintptr_t getStackAddressSpaceSize()
-{
-    return 0;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau
 

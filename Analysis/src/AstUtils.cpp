@@ -8,37 +8,7 @@ namespace Luau
 {
 
 std::optional<TypeGuard> matchTypeGuard(AstExprBinary::Op op, AstExpr* left, AstExpr* right)
-{
-    if (op != AstExprBinary::CompareEq && op != AstExprBinary::CompareNe)
-        return std::nullopt;
-
-    if (right->is<AstExprCall>())
-        std::swap(left, right);
-
-    if (!right->is<AstExprConstantString>())
-        return std::nullopt;
-
-    AstExprCall* call = left->as<AstExprCall>();
-    AstExprConstantString* string = right->as<AstExprConstantString>();
-    if (!call || !string)
-        return std::nullopt;
-
-    AstExprGlobal* callee = call->func->as<AstExprGlobal>();
-    if (!callee)
-        return std::nullopt;
-
-    if (callee->name != "type" && callee->name != "typeof")
-        return std::nullopt;
-
-    if (call->args.size != 1)
-        return std::nullopt;
-
-    return TypeGuard{
-        /*isTypeof*/ callee->name == "typeof",
-        /*target*/ call->args.data[0],
-        /*type*/ std::string(string->value.data, string->value.size),
-    };
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 struct AstExprTableFinder : AstVisitor
 {
@@ -48,30 +18,17 @@ struct AstExprTableFinder : AstVisitor
     explicit AstExprTableFinder(NotNull<DenseHashSet<TypeId>> result, NotNull<const DenseHashMap<const AstExpr*, TypeId>> astTypes)
         : result(result)
         , astTypes(astTypes)
-    {
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExpr* expr) override
-    {
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExprTable* tbl) override
-    {
-        const TypeId* ty = astTypes->find(tbl);
-        LUAU_ASSERT(ty);
-        if (ty)
-            result->insert(*ty);
-
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 void findUniqueTypes(NotNull<DenseHashSet<TypeId>> uniqueTypes, AstExpr* expr, NotNull<const DenseHashMap<const AstExpr*, TypeId>> astTypes)
-{
-    AstExprTableFinder finder{uniqueTypes, astTypes};
-    expr->visit(&finder);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<typename Iter>
 void findUniqueTypes(
@@ -80,15 +37,7 @@ void findUniqueTypes(
     Iter endIt,
     NotNull<const DenseHashMap<const AstExpr*, TypeId>> astTypes
 )
-{
-    while (startIt != endIt)
-    {
-        AstExpr* expr = *startIt;
-        if (expr->is<AstExprTable>())
-            findUniqueTypes(uniqueTypes, expr, astTypes);
-        ++startIt;
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 
 void findUniqueTypes(
@@ -96,17 +45,13 @@ void findUniqueTypes(
     AstArray<AstExpr*> exprs,
     NotNull<const DenseHashMap<const AstExpr*, TypeId>> astTypes
 )
-{
-    findUniqueTypes(uniqueTypes, exprs.begin(), exprs.end(), astTypes);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void findUniqueTypes(
     NotNull<DenseHashSet<TypeId>> uniqueTypes,
     const std::vector<AstExpr*>& exprs,
     NotNull<const DenseHashMap<const AstExpr*, TypeId>> astTypes
 )
-{
-    findUniqueTypes(uniqueTypes, exprs.begin(), exprs.end(), astTypes);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

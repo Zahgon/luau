@@ -11,15 +11,12 @@ namespace Unifiable
 static int nextIndex = 0;
 
 int freshIndex()
-{
-    return ++nextIndex;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<typename Id>
 Error<Id>::Error()
     : index(++nextIndex)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<typename Id>
 int Error<Id>::nextIndex = 0;

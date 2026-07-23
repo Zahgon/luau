@@ -58,423 +58,139 @@ public:
         , packs(packs)
         , forceTy(forceTy)
         , forceTp(forceTp)
-    {
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     virtual ~TypeCloner() = default;
 
     TypeId clone(TypeId ty)
-    {
-        shallowClone(ty);
-        run();
-
-        if (hasExceededIterationLimit())
-        {
-            TypeId error = builtinTypes->errorType;
-            (*types)[ty] = error;
-            return error;
-        }
-
-        return find(ty).value_or(builtinTypes->errorType);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     TypePackId clone(TypePackId tp)
-    {
-        shallowClone(tp);
-        run();
-
-        if (hasExceededIterationLimit())
-        {
-            TypePackId error = builtinTypes->errorTypePack;
-            (*packs)[tp] = error;
-            return error;
-        }
-
-        return find(tp).value_or(builtinTypes->errorTypePack);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bool hasExceededIterationLimit() const
-    {
-        if (FInt::LuauTypeCloneIterationLimit == 0)
-            return false;
-
-        return steps + queue.size() >= size_t(FInt::LuauTypeCloneIterationLimit);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void run()
-    {
-        while (!queue.empty())
-        {
-            ++steps;
-
-            if (hasExceededIterationLimit())
-                break;
-
-            TypeOrPack kind = queue.back();
-            queue.pop_back();
-
-            if (find(kind))
-                continue;
-
-            cloneChildren(kind);
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     std::optional<TypeId> find(TypeId ty) const
-    {
-        ty = follow(ty, FollowOption::DisableLazyTypeThunks);
-        if (auto it = types->find(ty); it != types->end())
-            return it->second;
-        else if (ty->persistent && ty != forceTy)
-            return ty;
-        return std::nullopt;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     std::optional<TypePackId> find(TypePackId tp) const
-    {
-        tp = follow(tp);
-        if (auto it = packs->find(tp); it != packs->end())
-            return it->second;
-        else if (tp->persistent && tp != forceTp)
-            return tp;
-        return std::nullopt;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     std::optional<TypeOrPack> find(TypeOrPack kind) const
-    {
-        if (auto ty = get<TypeId>(kind))
-            return find(*ty);
-        else if (auto tp = get<TypePackId>(kind))
-            return find(*tp);
-        else
-        {
-            LUAU_ASSERT(!"Unknown kind?");
-            return std::nullopt;
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
 public:
     virtual TypeId shallowClone(TypeId ty)
-    {
-        // We want to [`Luau::follow`] but without forcing the expansion of [`LazyType`]s.
-        ty = follow(ty, FollowOption::DisableLazyTypeThunks);
-
-        if (auto clone = find(ty))
-            return *clone;
-        else if (ty->persistent && ty != forceTy)
-            return ty;
-
-        TypeId target = arena->addType(ty->ty);
-        asMutable(target)->documentationSymbol = ty->documentationSymbol;
-
-        if (auto generic = getMutable<GenericType>(target))
-            generic->scope = nullptr;
-        else if (auto free = getMutable<FreeType>(target))
-            free->scope = nullptr;
-        else if (auto table = getMutable<TableType>(target))
-            table->scope = nullptr;
-
-        (*types)[ty] = target;
-        queue.push_back(target);
-        return target;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     virtual TypePackId shallowClone(TypePackId tp)
-    {
-        tp = follow(tp);
-
-        if (auto clone = find(tp))
-            return *clone;
-        else if (tp->persistent && tp != forceTp)
-            return tp;
-
-        TypePackId target = arena->addTypePack(tp->ty);
-
-        if (auto generic = getMutable<GenericTypePack>(target))
-            generic->scope = nullptr;
-        else if (auto free = getMutable<FreeTypePack>(target))
-            free->scope = nullptr;
-
-        (*packs)[tp] = target;
-        queue.push_back(target);
-        return target;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Property shallowClone(const Property& p)
-    {
-        std::optional<TypeId> cloneReadTy;
-        if (auto ty = p.readTy)
-            cloneReadTy = shallowClone(*ty);
-
-        std::optional<TypeId> cloneWriteTy;
-        if (auto ty = p.writeTy)
-            cloneWriteTy = shallowClone(*ty);
-
-        Property cloned = Property::create(cloneReadTy, cloneWriteTy);
-        cloned.deprecated = p.deprecated;
-        cloned.deprecatedSuggestion = p.deprecatedSuggestion;
-        cloned.location = p.location;
-        cloned.tags = p.tags;
-        cloned.documentationSymbol = p.documentationSymbol;
-        cloned.typeLocation = p.typeLocation;
-        return cloned;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TypeId ty)
-    {
-        return visit(
-            [&](auto&& t)
-            {
-                return cloneChildren(&t);
-            },
-            asMutable(ty)->ty
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TypePackId tp)
-    {
-        return visit(
-            [&](auto&& t)
-            {
-                return cloneChildren(&t);
-            },
-            asMutable(tp)->ty
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TypeOrPack kind)
-    {
-        if (auto ty = get<TypeId>(kind))
-            return cloneChildren(*ty);
-        else if (auto tp = get<TypePackId>(kind))
-            return cloneChildren(*tp);
-        else
-            LUAU_ASSERT(!"Item holds neither TypeId nor TypePackId when enqueuing its children?");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(ErrorType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(BoundType* t)
-    {
-        t->boundTo = shallowClone(t->boundTo);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(FreeType* t)
-    {
-        if (t->lowerBound)
-            t->lowerBound = shallowClone(t->lowerBound);
-        if (t->upperBound)
-            t->upperBound = shallowClone(t->upperBound);
-
-        if (FFlag::LuauRemovePrimitiveTypeConstraintAndSubtypingUnifier)
-        {
-            if (t->primitiveType)
-                t->primitiveType = shallowClone(*t->primitiveType);
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(GenericType* t)
-    {
-        // TODO: clone upper bounds.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(PrimitiveType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(BlockedType* t)
-    {
-        // TODO: In the new solver, we should ice.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(PendingExpansionType* t)
-    {
-        // TODO: In the new solver, we should ice.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(SingletonType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(FunctionType* t)
-    {
-        for (TypeId& g : t->generics)
-            g = shallowClone(g);
-
-        for (TypePackId& gp : t->genericPacks)
-            gp = shallowClone(gp);
-
-        t->argTypes = shallowClone(t->argTypes);
-        t->retTypes = shallowClone(t->retTypes);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TableType* t)
-    {
-        if (t->indexer)
-        {
-            t->indexer->indexType = shallowClone(t->indexer->indexType);
-            t->indexer->indexResultType = shallowClone(t->indexer->indexResultType);
-        }
-
-        for (auto& [_, p] : t->props)
-            p = shallowClone(p);
-
-        for (TypeId& ty : t->instantiatedTypeParams)
-            ty = shallowClone(ty);
-
-        for (TypePackId& tp : t->instantiatedTypePackParams)
-            tp = shallowClone(tp);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(MetatableType* t)
-    {
-        t->table = shallowClone(t->table);
-        t->metatable = shallowClone(t->metatable);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(ExternType* t)
-    {
-        for (auto& [_, p] : t->props)
-            p = shallowClone(p);
-
-        if (t->parent)
-            t->parent = shallowClone(*t->parent);
-
-        if (t->metatable)
-            t->metatable = shallowClone(*t->metatable);
-
-        if (t->indexer)
-        {
-            t->indexer->indexType = shallowClone(t->indexer->indexType);
-            t->indexer->indexResultType = shallowClone(t->indexer->indexResultType);
-        }
-
-        if (FFlag::DebugLuauUserDefinedClasses && t->relation)
-        {
-            Luau::visit(
-                overloaded{
-                    [&](Obj& obj)
-                    {
-                        obj.ty = shallowClone(obj.ty);
-                    },
-                    [&](Klass& klass)
-                    {
-                        klass.ty = shallowClone(klass.ty);
-                    }
-                },
-                *t->relation
-            );
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(AnyType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(NoRefineType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(UnionType* t)
-    {
-        for (TypeId& ty : t->options)
-            ty = shallowClone(ty);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(IntersectionType* t)
-    {
-        for (TypeId& ty : t->parts)
-            ty = shallowClone(ty);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     virtual void cloneChildren(LazyType* t)
-    {
-        if (auto unwrapped = t->unwrapped.load())
-            t->unwrapped.store(shallowClone(unwrapped));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(UnknownType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(NeverType* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(NegationType* t)
-    {
-        t->ty = shallowClone(t->ty);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TypeFunctionInstanceType* t)
-    {
-        for (TypeId& ty : t->typeArguments)
-            ty = shallowClone(ty);
-
-        for (TypePackId& tp : t->packArguments)
-            tp = shallowClone(tp);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(FreeTypePack* t)
-    {
-        // TODO: clone lower and upper bounds.
-        // TODO: In the new solver, we should ice.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(GenericTypePack* t)
-    {
-        // TODO: clone upper bounds.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(BlockedTypePack* t)
-    {
-        // TODO: In the new solver, we should ice.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(BoundTypePack* t)
-    {
-        t->boundTo = shallowClone(t->boundTo);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(ErrorTypePack* t)
-    {
-        // noop.
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(VariadicTypePack* t)
-    {
-        t->ty = shallowClone(t->ty);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TypePack* t)
-    {
-        for (TypeId& ty : t->head)
-            ty = shallowClone(ty);
-
-        if (t->tail)
-            t->tail = shallowClone(*t->tail);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(TypeFunctionInstanceTypePack* t)
-    {
-        for (TypeId& ty : t->typeArguments)
-            ty = shallowClone(ty);
-
-        for (TypePackId& tp : t->packArguments)
-            tp = shallowClone(tp);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class FragmentAutocompleteTypeCloner final : public TypeCloner
@@ -493,250 +209,50 @@ public:
     )
         : TypeCloner(arena, builtinTypes, types, packs, forceTy, forceTp)
         , replacementForNullScope(replacementForNullScope)
-    {
-        LUAU_ASSERT(replacementForNullScope);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     TypeId shallowClone(TypeId ty) override
-    {
-        // We want to [`Luau::follow`] but without forcing the expansion of [`LazyType`]s.
-        ty = follow(ty, FollowOption::DisableLazyTypeThunks);
-
-        if (auto clone = find(ty))
-            return *clone;
-        else if (ty->persistent && ty != forceTy)
-            return ty;
-
-        TypeId target = arena->addType(ty->ty);
-        asMutable(target)->documentationSymbol = ty->documentationSymbol;
-
-        if (auto generic = getMutable<GenericType>(target))
-            generic->scope = nullptr;
-        else if (auto free = getMutable<FreeType>(target))
-        {
-            free->scope = replacementForNullScope;
-        }
-        else if (auto tt = getMutable<TableType>(target))
-            tt->scope = replacementForNullScope;
-
-        (*types)[ty] = target;
-        queue.emplace_back(target);
-        return target;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     TypePackId shallowClone(TypePackId tp) override
-    {
-        tp = follow(tp);
-
-        if (auto clone = find(tp))
-            return *clone;
-        else if (tp->persistent && tp != forceTp)
-            return tp;
-
-        TypePackId target = arena->addTypePack(tp->ty);
-
-        if (auto generic = getMutable<GenericTypePack>(target))
-            generic->scope = nullptr;
-        else if (auto free = getMutable<FreeTypePack>(target))
-            free->scope = replacementForNullScope;
-
-        (*packs)[tp] = target;
-        queue.emplace_back(target);
-        return target;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void cloneChildren(LazyType* t) override
-    {
-        // Do not clone lazy types
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 
 } // namespace
 
 TypePackId shallowClone(TypePackId tp, TypeArena& dest, CloneState& cloneState, bool clonePersistentTypes)
-{
-    if (tp->persistent && !clonePersistentTypes)
-        return tp;
-
-    TypeCloner cloner{
-        NotNull{&dest},
-        cloneState.builtinTypes,
-        NotNull{&cloneState.seenTypes},
-        NotNull{&cloneState.seenTypePacks},
-        nullptr,
-        clonePersistentTypes ? tp : nullptr
-    };
-
-    return cloner.shallowClone(tp);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId shallowClone(TypeId typeId, TypeArena& dest, CloneState& cloneState, bool clonePersistentTypes)
-{
-    if (typeId->persistent && !clonePersistentTypes)
-        return typeId;
-
-    TypeCloner cloner{
-        NotNull{&dest},
-        cloneState.builtinTypes,
-        NotNull{&cloneState.seenTypes},
-        NotNull{&cloneState.seenTypePacks},
-        clonePersistentTypes ? typeId : nullptr,
-        nullptr
-    };
-
-    return cloner.shallowClone(typeId);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId clone(TypePackId tp, TypeArena& dest, CloneState& cloneState)
-{
-    if (tp->persistent)
-        return tp;
-
-    TypeCloner cloner{NotNull{&dest}, cloneState.builtinTypes, NotNull{&cloneState.seenTypes}, NotNull{&cloneState.seenTypePacks}, nullptr, nullptr};
-    return cloner.clone(tp);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId clone(TypeId typeId, TypeArena& dest, CloneState& cloneState)
-{
-    if (typeId->persistent)
-        return typeId;
-
-    TypeCloner cloner{NotNull{&dest}, cloneState.builtinTypes, NotNull{&cloneState.seenTypes}, NotNull{&cloneState.seenTypePacks}, nullptr, nullptr};
-    return cloner.clone(typeId);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeFun clone(const TypeFun& typeFun, TypeArena& dest, CloneState& cloneState)
-{
-    TypeCloner cloner{NotNull{&dest}, cloneState.builtinTypes, NotNull{&cloneState.seenTypes}, NotNull{&cloneState.seenTypePacks}, nullptr, nullptr};
-
-    TypeFun copy = typeFun;
-
-    for (auto& param : copy.typeParams)
-    {
-        param.ty = cloner.clone(param.ty);
-
-        if (param.defaultValue)
-            param.defaultValue = cloner.clone(*param.defaultValue);
-    }
-
-    for (auto& param : copy.typePackParams)
-    {
-        param.tp = cloner.clone(param.tp);
-
-        if (param.defaultValue)
-            param.defaultValue = cloner.clone(*param.defaultValue);
-    }
-
-    copy.type = cloner.clone(copy.type);
-
-    return copy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Binding clone(const Binding& binding, TypeArena& dest, CloneState& cloneState)
-{
-    TypeCloner cloner{NotNull{&dest}, cloneState.builtinTypes, NotNull{&cloneState.seenTypes}, NotNull{&cloneState.seenTypePacks}, nullptr, nullptr};
-
-    Binding b;
-    b.deprecated = binding.deprecated;
-    b.deprecatedSuggestion = binding.deprecatedSuggestion;
-    b.documentationSymbol = binding.documentationSymbol;
-    b.location = binding.location;
-    b.typeId = cloner.clone(binding.typeId);
-
-    return b;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId cloneIncremental(TypePackId tp, TypeArena& dest, CloneState& cloneState, Scope* freshScopeForFreeTypes)
-{
-    if (tp->persistent)
-        return tp;
-
-    FragmentAutocompleteTypeCloner cloner{
-        NotNull{&dest},
-        cloneState.builtinTypes,
-        NotNull{&cloneState.seenTypes},
-        NotNull{&cloneState.seenTypePacks},
-        nullptr,
-        nullptr,
-        freshScopeForFreeTypes
-    };
-    return cloner.clone(tp);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId cloneIncremental(TypeId typeId, TypeArena& dest, CloneState& cloneState, Scope* freshScopeForFreeTypes)
-{
-    if (typeId->persistent)
-        return typeId;
-
-    FragmentAutocompleteTypeCloner cloner{
-        NotNull{&dest},
-        cloneState.builtinTypes,
-        NotNull{&cloneState.seenTypes},
-        NotNull{&cloneState.seenTypePacks},
-        nullptr,
-        nullptr,
-        freshScopeForFreeTypes
-    };
-    return cloner.clone(typeId);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeFun cloneIncremental(const TypeFun& typeFun, TypeArena& dest, CloneState& cloneState, Scope* freshScopeForFreeTypes)
-{
-    FragmentAutocompleteTypeCloner cloner{
-        NotNull{&dest},
-        cloneState.builtinTypes,
-        NotNull{&cloneState.seenTypes},
-        NotNull{&cloneState.seenTypePacks},
-        nullptr,
-        nullptr,
-        freshScopeForFreeTypes
-    };
-
-    TypeFun copy = typeFun;
-
-    for (auto& param : copy.typeParams)
-    {
-        param.ty = cloner.clone(param.ty);
-
-        if (param.defaultValue)
-            param.defaultValue = cloner.clone(*param.defaultValue);
-    }
-
-    for (auto& param : copy.typePackParams)
-    {
-        param.tp = cloner.clone(param.tp);
-
-        if (param.defaultValue)
-            param.defaultValue = cloner.clone(*param.defaultValue);
-    }
-
-    copy.type = cloner.clone(copy.type);
-
-    return copy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Binding cloneIncremental(const Binding& binding, TypeArena& dest, CloneState& cloneState, Scope* freshScopeForFreeTypes)
-{
-    FragmentAutocompleteTypeCloner cloner{
-        NotNull{&dest},
-        cloneState.builtinTypes,
-        NotNull{&cloneState.seenTypes},
-        NotNull{&cloneState.seenTypePacks},
-        nullptr,
-        nullptr,
-        freshScopeForFreeTypes
-    };
-
-    Binding b;
-    b.deprecated = binding.deprecated;
-    b.deprecatedSuggestion = binding.deprecatedSuggestion;
-    b.documentationSymbol = binding.documentationSymbol;
-    b.location = binding.location;
-    b.typeId = binding.typeId->persistent ? binding.typeId : cloner.clone(binding.typeId);
-
-    return b;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 
 } // namespace Luau

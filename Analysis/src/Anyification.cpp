@@ -23,8 +23,7 @@ Anyification::Anyification(
     , iceHandler(iceHandler)
     , anyType(anyType)
     , anyTypePack(anyTypePack)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Anyification::Anyification(
     TypeArena* arena,
@@ -35,67 +34,23 @@ Anyification::Anyification(
     TypePackId anyTypePack
 )
     : Anyification(arena, NotNull{scope.get()}, builtinTypes, iceHandler, anyType, anyTypePack)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Anyification::isDirty(TypeId ty)
-{
-    if (ty->persistent)
-        return false;
-
-    if (const TableType* ttv = log->getMutable<TableType>(ty))
-        return (ttv->state == TableState::Free || ttv->state == TableState::Unsealed);
-    else if (log->getMutable<FreeType>(ty))
-        return true;
-    else
-        return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Anyification::isDirty(TypePackId tp)
-{
-    if (tp->persistent)
-        return false;
-
-    if (log->getMutable<FreeTypePack>(tp))
-        return true;
-    else
-        return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId Anyification::clean(TypeId ty)
-{
-    LUAU_ASSERT(isDirty(ty));
-    if (const TableType* ttv = log->getMutable<TableType>(ty))
-    {
-        TableType clone = TableType{ttv->props, ttv->indexer, ttv->level, TableState::Sealed};
-        clone.definitionModuleName = ttv->definitionModuleName;
-        clone.definitionLocation = ttv->definitionLocation;
-        clone.name = ttv->name;
-        clone.syntheticName = ttv->syntheticName;
-        clone.tags = ttv->tags;
-        TypeId res = addType(std::move(clone));
-        return res;
-    }
-    else
-        return anyType;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId Anyification::clean(TypePackId tp)
-{
-    LUAU_ASSERT(isDirty(tp));
-    return anyTypePack;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Anyification::ignoreChildren(TypeId ty)
-{
-    if (get<ExternType>(ty))
-        return true;
-
-    return ty->persistent;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 bool Anyification::ignoreChildren(TypePackId ty)
-{
-    return ty->persistent;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

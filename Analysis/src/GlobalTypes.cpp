@@ -11,32 +11,6 @@ namespace Luau
 GlobalTypes::GlobalTypes(NotNull<BuiltinTypes> builtinTypes, SolverMode mode)
     : builtinTypes(builtinTypes)
     , mode(mode)
-{
-    globalScope = std::make_shared<Scope>(globalTypes.addTypePack(TypePackVar{FreeTypePack{TypeLevel{}}}));
-    globalTypeFunctionScope = std::make_shared<Scope>(globalTypes.addTypePack(TypePackVar{FreeTypePack{TypeLevel{}}}));
-
-    globalScope->addBuiltinTypeBinding("any", TypeFun{{}, builtinTypes->anyType});
-    globalScope->addBuiltinTypeBinding("nil", TypeFun{{}, builtinTypes->nilType});
-    globalScope->addBuiltinTypeBinding("number", TypeFun{{}, builtinTypes->numberType});
-    if (FFlag::LuauIntegerType2)
-        globalScope->addBuiltinTypeBinding("integer", TypeFun{{}, builtinTypes->integerType});
-    globalScope->addBuiltinTypeBinding("string", TypeFun{{}, builtinTypes->stringType});
-    globalScope->addBuiltinTypeBinding("boolean", TypeFun{{}, builtinTypes->booleanType});
-    globalScope->addBuiltinTypeBinding("thread", TypeFun{{}, builtinTypes->threadType});
-    globalScope->addBuiltinTypeBinding("buffer", TypeFun{{}, builtinTypes->bufferType});
-    globalScope->addBuiltinTypeBinding("unknown", TypeFun{{}, builtinTypes->unknownType});
-    globalScope->addBuiltinTypeBinding("never", TypeFun{{}, builtinTypes->neverType});
-    if (FFlag::DebugLuauUserDefinedClasses)
-    {
-        globalScope->addBuiltinTypeBinding("object", TypeFun{{}, builtinTypes->objectType});
-        globalScope->addBuiltinTypeBinding("class", TypeFun{{}, builtinTypes->classType});
-    }
-
-    unfreeze(*builtinTypes->arena);
-    TypeId stringMetatableTy = makeStringMetatable(builtinTypes, mode);
-    asMutable(builtinTypes->stringType)->ty.emplace<PrimitiveType>(PrimitiveType::String, stringMetatableTy);
-    persist(stringMetatableTy);
-    freeze(*builtinTypes->arena);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

@@ -8,149 +8,54 @@ namespace Luau
 {
 
 void TypeArena::clear()
-{
-    types.clear();
-    typePacks.clear();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId TypeArena::addTV(Type&& tv)
-{
-    TypeId allocated = types.allocate(std::move(tv));
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId TypeArena::freshType(NotNull<BuiltinTypes> builtins, TypeLevel level)
-{
-    TypeId allocated = types.allocate(FreeType{level, builtins->neverType, builtins->unknownType});
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId TypeArena::freshType(NotNull<BuiltinTypes> builtins, Scope* scope)
-{
-    TypeId allocated = types.allocate(FreeType{scope, builtins->neverType, builtins->unknownType});
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId TypeArena::freshType(NotNull<BuiltinTypes> builtins, Scope* scope, TypeLevel level)
-{
-    TypeId allocated = types.allocate(FreeType{scope, level, builtins->neverType, builtins->unknownType});
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::freshTypePack(Scope* scope, Polarity polarity)
-{
-    TypePackId allocated = typePacks.allocate(FreeTypePack{scope, polarity});
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::addTypePack(std::initializer_list<TypeId> types)
-{
-    TypePackId allocated = typePacks.allocate(TypePack{std::move(types)});
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::addTypePack(std::vector<TypeId> types, std::optional<TypePackId> tail)
-{
-    TypePackId allocated = typePacks.allocate(TypePack{std::move(types), tail});
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::addTypePack(TypePack tp)
-{
-    TypePackId allocated = typePacks.allocate(std::move(tp));
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::addTypePack(TypePackVar tp)
-{
-    TypePackId allocated = typePacks.allocate(std::move(tp));
-
-    asMutable(allocated)->owningArena = this;
-
-    return allocated;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId TypeArena::addTypeFunction(const TypeFunction& function, std::initializer_list<TypeId> types)
-{
-    return addType(TypeFunctionInstanceType{function, std::move(types)});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId TypeArena::addTypeFunction(const TypeFunction& function, std::vector<TypeId> typeArguments, std::vector<TypePackId> packArguments)
-{
-    return addType(TypeFunctionInstanceType{function, std::move(typeArguments), std::move(packArguments)});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::addTypePackFunction(const TypePackFunction& function, std::initializer_list<TypeId> types)
-{
-    return addTypePack(TypeFunctionInstanceTypePack{NotNull{&function}, std::move(types)});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId TypeArena::addTypePackFunction(const TypePackFunction& function, std::vector<TypeId> typeArguments, std::vector<TypePackId> packArguments)
-{
-    return addTypePack(TypeFunctionInstanceTypePack{NotNull{&function}, std::move(typeArguments), std::move(packArguments)});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void TypeArena::recordSingletonStats(const NotNull<SingletonType> singleton)
-{
-    auto record = [this](auto&& s)
-    {
-        using T = std::decay_t<decltype(s)>;
-
-        if constexpr (std::is_same_v<T, BooleanSingleton>)
-            boolSingletonsMinted += 1;
-        else if constexpr (std::is_same_v<T, StringSingleton>)
-        {
-            strSingletonsMinted += 1;
-            if (!s.value.empty())
-                uniqueStrSingletonsMinted.insert(s.value);
-        }
-        else
-            static_assert(always_false_v<T>, "Missing allocation count support for this kind of singleton");
-    };
-
-    visit(record, singleton->variant);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void freeze(TypeArena& arena)
-{
-    if (!FFlag::DebugLuauFreezeArena)
-        return;
-
-    arena.types.freeze();
-    arena.typePacks.freeze();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void unfreeze(TypeArena& arena)
-{
-    if (!FFlag::DebugLuauFreezeArena)
-        return;
-
-    arena.types.unfreeze();
-    arena.typePacks.unfreeze();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

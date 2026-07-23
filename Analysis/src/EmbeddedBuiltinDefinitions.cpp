@@ -396,35 +396,7 @@ declare class: {
 )CLASS_SRC";
 
 std::string getBuiltinDefinitionSource()
-{
-    std::string result = kBuiltinDefinitionBaseSrc;
-
-    result += kBuiltinDefinitionBit32Src;
-    result += kBuiltinDefinitionMathSrc;
-    result += kBuiltinDefinitionOsSrc;
-    result += kBuiltinDefinitionCoroutineSrc;
-    result += kBuiltinDefinitionTableSrc;
-    result += kBuiltinDefinitionDebugSrc;
-    result += kBuiltinDefinitionUtf8Src;
-    if (FFlag::LuauIntegerType2 && FFlag::LuauIntegerLibrary)
-        result += kBuiltinDefinitionBufferSrc;
-    else
-        result += kBuiltinDefinitionBufferSrc_NOINTEGER;
-
-    result += kBuiltinDefinitionVectorSrc;
-
-    if (FFlag::LuauIntegerType2 && FFlag::LuauIntegerLibrary)
-    {
-        result += kBuiltinDefinitionIntegerSrc;
-    }
-
-    if (FFlag::DebugLuauUserDefinedClasses && FFlag::LuauAllowGlobalDeclarationToBeCalledClass)
-    {
-        result += kBuiltinDefinitionClassSrc;
-    }
-
-    return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // TODO: split into separate tagged unions when the new solver can appropriately handle that.
 static constexpr const char* kBuiltinDefinitionTypeMethodSrc = R"BUILTIN_SRC(
@@ -691,24 +663,6 @@ declare types: {
 )BUILTIN_SRC";
 
 std::string getTypeFunctionDefinitionSource()
-{
-    std::string result;
-
-    if (FFlag::LuauUdtfTypeIsSubtypeOf && FFlag::LuauIntegerType2)
-        result += kBuiltinDefinitionTypeMethodSrc;
-    else if (FFlag::LuauUdtfTypeIsSubtypeOf)
-        result += kBuiltinDefinitionTypeMethodSrc_NOINTEGER;
-    else if (FFlag::LuauIntegerType2)
-        result += kBuiltinDefinitionTypeMethodSrc_NOISSUBTYPEOF;
-    else
-        result += kBuiltinDefinitionTypeMethodSrc_DEPRECATED;
-
-    if (FFlag::LuauIntegerType2)
-        result += kBuiltinDefinitionTypesLibSrc;
-    else
-        result += kBuiltinDefinitionTypesLibSrc_NOINTEGER;
-
-    return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

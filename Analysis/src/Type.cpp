@@ -35,455 +35,96 @@ namespace Luau
 
 // LUAU_NOINLINE prevents unwrapLazy from being inlined into advance below; advance is important to keep inlineable
 static LUAU_NOINLINE TypeId unwrapLazy(LazyType* ltv)
-{
-    TypeId unwrapped = ltv->unwrapped.load();
-
-    if (unwrapped)
-        return unwrapped;
-
-    ltv->unwrap(*ltv);
-    unwrapped = ltv->unwrapped.load();
-
-    if (!unwrapped)
-        throw InternalCompilerError("Lazy Type didn't fill in unwrapped type field");
-
-    if (get<LazyType>(unwrapped))
-        throw InternalCompilerError("Lazy Type cannot resolve to another Lazy Type");
-
-    return unwrapped;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId follow(TypeId t)
-{
-    return follow(t, FollowOption::Normal);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId follow(TypeId t, FollowOption followOption)
-{
-    return follow(
-        t,
-        followOption,
-        nullptr,
-        [](const void*, TypeId t) -> TypeId
-        {
-            return t;
-        }
-    );
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId follow(TypeId t, const void* context, TypeId (*mapper)(const void*, TypeId))
-{
-    return follow(t, FollowOption::Normal, context, mapper);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId follow(TypeId t, FollowOption followOption, const void* context, TypeId (*mapper)(const void*, TypeId))
-{
-    auto advance = [followOption, context, mapper](TypeId ty) -> std::optional<TypeId>
-    {
-        TypeId mapped = mapper(context, ty);
-
-        if (auto btv = get<Unifiable::Bound<TypeId>>(mapped))
-            return btv->boundTo;
-
-        if (auto ttv = get<TableType>(mapped))
-            return ttv->boundTo;
-
-        if (auto ltv = getMutable<LazyType>(mapped); ltv && followOption != FollowOption::DisableLazyTypeThunks)
-            return unwrapLazy(ltv);
-
-        return std::nullopt;
-    };
-
-    TypeId cycleTester = t; // Null once we've determined that there is no cycle
-    if (auto a = advance(cycleTester))
-        cycleTester = *a;
-    else
-        return t;
-
-    if (!advance(cycleTester)) // Short circuit traversal for the rather common case when advance(advance(t)) == null
-        return cycleTester;
-
-    while (true)
-    {
-        auto a1 = advance(t);
-        if (a1)
-            t = *a1;
-        else
-            return t;
-
-        if (nullptr != cycleTester)
-        {
-            auto a2 = advance(cycleTester);
-            if (a2)
-            {
-                auto a3 = advance(*a2);
-                if (a3)
-                    cycleTester = *a3;
-                else
-                    cycleTester = nullptr;
-            }
-            else
-                cycleTester = nullptr;
-
-            if (t == cycleTester)
-                throw InternalCompilerError("Luau::follow detected a Type cycle!!");
-        }
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::vector<TypeId> flattenIntersection(TypeId ty)
-{
-    if (!get<IntersectionType>(follow(ty)))
-        return {ty};
-
-    std::unordered_set<TypeId> seen;
-    VecDeque<TypeId> queue{ty};
-
-    std::vector<TypeId> result;
-
-    while (!queue.empty())
-    {
-        TypeId current = follow(queue.front());
-        queue.pop_front();
-
-        if (seen.find(current) != seen.end())
-            continue;
-
-        seen.insert(current);
-
-        if (auto itv = get<IntersectionType>(current))
-        {
-            for (TypeId ty : itv->parts)
-                queue.push_back(ty);
-        }
-        else
-            result.push_back(current);
-    }
-
-    return result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isPrim(TypeId ty, PrimitiveType::Type primType)
-{
-    auto p = get<PrimitiveType>(follow(ty));
-    return p && p->type == primType;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isNil(TypeId ty)
-{
-    return isPrim(ty, PrimitiveType::NilType);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isBoolean(TypeId ty)
-{
-    if (isPrim(ty, PrimitiveType::Boolean) || get<BooleanSingleton>(get<SingletonType>(follow(ty))))
-        return true;
-
-    if (auto utv = get<UnionType>(follow(ty)))
-        return std::all_of(begin(utv), end(utv), isBoolean);
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isNumber(TypeId ty)
-{
-    return isPrim(ty, PrimitiveType::Number);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isInteger(TypeId ty)
-{
-    return isPrim(ty, PrimitiveType::Integer);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Returns true when ty is a subtype of string
 bool isString(TypeId ty)
-{
-    ty = follow(ty);
-
-    if (isPrim(ty, PrimitiveType::String) || get<StringSingleton>(get<SingletonType>(ty)))
-        return true;
-
-    if (auto utv = get<UnionType>(ty))
-        return std::all_of(begin(utv), end(utv), isString);
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Returns true when ty is a supertype of string
 bool maybeString(TypeId ty)
-{
-    ty = follow(ty);
-
-    if (isPrim(ty, PrimitiveType::String) || get<AnyType>(ty))
-        return true;
-
-    if (auto utv = get<UnionType>(ty))
-        return std::any_of(begin(utv), end(utv), maybeString);
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isThread(TypeId ty)
-{
-    return isPrim(ty, PrimitiveType::Thread);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isBuffer(TypeId ty)
-{
-    return isPrim(ty, PrimitiveType::Buffer);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isOptional(TypeId ty)
-{
-    if (isNil(ty))
-        return true;
-
-    ty = follow(ty);
-
-    if (get<AnyType>(ty) || get<UnknownType>(ty))
-        return true;
-
-    auto utv = get<UnionType>(ty);
-    if (!utv)
-        return false;
-
-    return std::any_of(begin(utv), end(utv), isOptional);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isTableIntersection(TypeId ty)
-{
-    if (!get<IntersectionType>(follow(ty)))
-        return false;
-
-    std::vector<TypeId> parts = flattenIntersection(ty);
-    return std::all_of(parts.begin(), parts.end(), getTableType);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isTableUnion(TypeId ty)
-{
-    const UnionType* ut = get<UnionType>(follow(ty));
-    if (!ut)
-        return false;
-
-    return std::all_of(begin(ut), end(ut), getTableType);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isOverloadedFunction(TypeId ty)
-{
-    if (!get<IntersectionType>(follow(ty)))
-        return false;
-
-    auto isFunction = [](TypeId part) -> bool
-    {
-        return get<FunctionType>(part);
-    };
-
-    std::vector<TypeId> parts = flattenIntersection(ty);
-    return std::all_of(parts.begin(), parts.end(), isFunction);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<TypeId> getMetatable(TypeId type, NotNull<BuiltinTypes> builtinTypes)
-{
-    type = follow(type);
-
-    if (const MetatableType* mtType = get<MetatableType>(type))
-        return mtType->metatable;
-    else if (const ExternType* externType = get<ExternType>(type))
-        return externType->metatable;
-    else if (isString(type))
-    {
-        auto ptv = get<PrimitiveType>(builtinTypes->stringType);
-        LUAU_ASSERT(ptv && ptv->metatable);
-        return ptv->metatable;
-    }
-
-    return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const TableType* getTableType(TypeId type)
-{
-    type = follow(type);
-
-    if (const TableType* ttv = get<TableType>(type))
-        return ttv;
-    else if (const MetatableType* mtv = get<MetatableType>(type))
-        return get<TableType>(follow(mtv->table));
-    else
-        return nullptr;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TableType* getMutableTableType(TypeId type)
-{
-    return const_cast<TableType*>(getTableType(type));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const std::string* getName(TypeId type)
-{
-    type = follow(type);
-    if (auto mtv = get<MetatableType>(type))
-    {
-        if (mtv->syntheticName)
-            return &*mtv->syntheticName;
-        type = follow(mtv->table);
-    }
-
-    if (auto ttv = get<TableType>(type))
-    {
-        if (ttv->name)
-            return &*ttv->name;
-        if (ttv->syntheticName)
-            return &*ttv->syntheticName;
-    }
-
-    return nullptr;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<ModuleName> getDefinitionModuleName(TypeId type)
-{
-    type = follow(type);
-
-    if (auto ttv = get<TableType>(type))
-    {
-        if (!ttv->definitionModuleName.empty())
-            return ttv->definitionModuleName;
-    }
-    else if (auto ftv = get<FunctionType>(type))
-    {
-        if (ftv->definition)
-            return ftv->definition->definitionModuleName;
-    }
-    else if (auto etv = get<ExternType>(type))
-    {
-        if (!etv->definitionModuleName.empty())
-            return etv->definitionModuleName;
-    }
-
-    return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isSubset(const UnionType& super, const UnionType& sub)
-{
-    std::unordered_set<TypeId> superTypes;
-
-    for (TypeId id : super.options)
-        superTypes.insert(id);
-
-    for (TypeId id : sub.options)
-    {
-        if (superTypes.find(id) == superTypes.end())
-            return false;
-    }
-
-    return true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 bool hasPrimitiveTypeInIntersection(TypeId ty, PrimitiveType::Type primTy)
-{
-    TypeId tf = follow(ty);
-    if (isPrim(tf, primTy))
-        return true;
-
-    for (auto t : flattenIntersection(tf))
-        return isPrim(follow(t), primTy);
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 // When typechecking an assignment `x = e`, we typecheck `x:T` and `e:U`,
 // then instantiate U if `isGeneric(U)` is true, and `maybeGeneric(T)` is false.
 bool isGeneric(TypeId ty)
-{
-    LUAU_ASSERT(!FFlag::LuauInstantiateInSubtyping);
-
-    ty = follow(ty);
-    if (auto ftv = get<FunctionType>(ty))
-        return ftv->generics.size() > 0 || ftv->genericPacks.size() > 0;
-    else
-        // TODO: recurse on type synonyms CLI-39914
-        // TODO: recurse on table types CLI-39914
-        return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool maybeGeneric(TypeId ty)
-{
-    LUAU_ASSERT(!FFlag::LuauInstantiateInSubtyping);
-
-    ty = follow(ty);
-
-    if (get<FreeType>(ty))
-        return true;
-
-    if (auto ttv = get<TableType>(ty))
-    {
-        // TODO: recurse on table types CLI-39914
-        (void)ttv;
-        return true;
-    }
-
-    if (auto itv = get<IntersectionType>(ty))
-    {
-        return std::any_of(begin(itv), end(itv), maybeGeneric);
-    }
-
-    return isGeneric(ty);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool maybeSingleton(TypeId ty)
-{
-    ty = follow(ty);
-    if (get<SingletonType>(ty))
-        return true;
-    if (const UnionType* utv = get<UnionType>(ty))
-        for (TypeId option : utv)
-            if (get<SingletonType>(follow(option)))
-                return true;
-    if (const IntersectionType* itv = get<IntersectionType>(ty))
-        for (TypeId part : itv)
-            if (maybeSingleton(part)) // will i regret this?
-                return true;
-    if (const TypeFunctionInstanceType* tfit = get<TypeFunctionInstanceType>(ty))
-        if (tfit->function->name == "keyof" || tfit->function->name == "rawkeyof")
-            return true;
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool hasLength(TypeId ty, DenseHashSet<TypeId>& seen, int* recursionCount)
-{
-    RecursionLimiter _rl("Type::hasLength", recursionCount, FInt::LuauTypeInferRecursionLimit);
-
-    ty = follow(ty);
-
-    if (seen.contains(ty))
-        return true;
-
-    if (isString(ty) || isPrim(ty, PrimitiveType::Table) || get<AnyType>(ty) || get<TableType>(ty) || get<MetatableType>(ty))
-        return true;
-
-    if (auto uty = get<UnionType>(ty))
-    {
-        seen.insert(ty);
-
-        for (TypeId part : uty->options)
-        {
-            if (!hasLength(part, seen, recursionCount))
-                return false;
-        }
-
-        return true;
-    }
-
-    if (auto ity = get<IntersectionType>(ty))
-    {
-        seen.insert(ty);
-
-        for (TypeId part : ity->parts)
-        {
-            if (hasLength(part, seen, recursionCount))
-                return true;
-        }
-
-        return false;
-    }
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // New constructors
 FreeType::FreeType(TypeLevel level, TypeId lowerBound, TypeId upperBound)
@@ -491,8 +132,7 @@ FreeType::FreeType(TypeLevel level, TypeId lowerBound, TypeId upperBound)
     , level(level)
     , lowerBound(lowerBound)
     , upperBound(upperBound)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 FreeType::FreeType(Scope* scope, TypeId lowerBound, TypeId upperBound, Polarity polarity)
     : index(Unifiable::freshIndex())
@@ -500,8 +140,7 @@ FreeType::FreeType(Scope* scope, TypeId lowerBound, TypeId upperBound, Polarity 
     , lowerBound(lowerBound)
     , upperBound(upperBound)
     , polarity(polarity)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 FreeType::FreeType(Scope* scope, TypeLevel level, TypeId lowerBound, TypeId upperBound)
     : index(Unifiable::freshIndex())
@@ -509,52 +148,45 @@ FreeType::FreeType(Scope* scope, TypeLevel level, TypeId lowerBound, TypeId uppe
     , scope(scope)
     , lowerBound(lowerBound)
     , upperBound(upperBound)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType()
     : index(Unifiable::freshIndex())
     , name("g" + std::to_string(index))
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType(TypeLevel level)
     : index(Unifiable::freshIndex())
     , level(level)
     , name("g" + std::to_string(index))
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType(const Name& name, Polarity polarity)
     : index(Unifiable::freshIndex())
     , name(name)
     , explicitName(true)
     , polarity(polarity)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType(Scope* scope, Polarity polarity)
     : index(Unifiable::freshIndex())
     , scope(scope)
     , polarity(polarity)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType(TypeLevel level, const Name& name)
     : index(Unifiable::freshIndex())
     , level(level)
     , name(name)
     , explicitName(true)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType(Scope* scope, const Name& name)
     : index(Unifiable::freshIndex())
     , scope(scope)
     , name(name)
     , explicitName(true)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 GenericType::GenericType(Scope* scope, Name name, Polarity polarity)
     : index(Unifiable::freshIndex())
@@ -562,34 +194,21 @@ GenericType::GenericType(Scope* scope, Name name, Polarity polarity)
     , name(std::move(name))
     , explicitName(true)
     , polarity(polarity)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 
 BlockedType::BlockedType()
     : index(Unifiable::freshIndex())
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const Constraint* BlockedType::getOwner() const
-{
-    return owner;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void BlockedType::setOwner(const Constraint* newOwner)
-{
-    LUAU_ASSERT(owner == nullptr);
-
-    if (owner != nullptr)
-        return;
-
-    owner = newOwner;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void BlockedType::replaceOwner(const Constraint* newOwner)
-{
-    owner = newOwner;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 PendingExpansionType::PendingExpansionType(
     std::optional<AstName> prefix,
@@ -602,8 +221,7 @@ PendingExpansionType::PendingExpansionType(
     , typeArguments(std::move(typeArguments))
     , packArguments(std::move(packArguments))
     , index(++nextIndex)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 size_t PendingExpansionType::nextIndex = 0;
 
@@ -612,8 +230,7 @@ FunctionType::FunctionType(TypePackId argTypes, TypePackId retTypes, std::option
     , argTypes(argTypes)
     , retTypes(retTypes)
     , hasSelf(hasSelf)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 FunctionType::FunctionType(TypeLevel level, TypePackId argTypes, TypePackId retTypes, std::optional<FunctionDefinition> defn, bool hasSelf)
     : definition(std::move(defn))
@@ -621,8 +238,7 @@ FunctionType::FunctionType(TypeLevel level, TypePackId argTypes, TypePackId retT
     , argTypes(argTypes)
     , retTypes(retTypes)
     , hasSelf(hasSelf)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 FunctionType::FunctionType(
     std::vector<TypeId> generics,
@@ -638,8 +254,7 @@ FunctionType::FunctionType(
     , argTypes(argTypes)
     , retTypes(retTypes)
     , hasSelf(hasSelf)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 FunctionType::FunctionType(
     TypeLevel level,
@@ -657,10 +272,9 @@ FunctionType::FunctionType(
     , argTypes(argTypes)
     , retTypes(retTypes)
     , hasSelf(hasSelf)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
-Property::Property() {}
+Property::Property() { __builtin_trap() /* STUB: not implemented */; }
 
 Property::Property(
     TypeId readTy,
@@ -679,101 +293,56 @@ Property::Property(
     , documentationSymbol(documentationSymbol)
     , readTy(readTy)
     , writeTy(readTy)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Property Property::readonly(TypeId ty)
-{
-    Property p;
-    p.readTy = ty;
-    return p;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Property Property::writeonly(TypeId ty)
-{
-    Property p;
-    p.writeTy = ty;
-    return p;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Property Property::rw(TypeId ty)
-{
-    return Property::rw(ty, ty);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Property Property::rw(TypeId read, TypeId write)
-{
-    Property p;
-    p.readTy = read;
-    p.writeTy = write;
-    return p;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Property Property::create(std::optional<TypeId> read, std::optional<TypeId> write)
-{
-    if (read && !write)
-        return Property::readonly(*read);
-    else if (!read && write)
-        return Property::writeonly(*write);
-    else
-    {
-        LUAU_ASSERT(read && write);
-        return Property::rw(*read, *write);
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId Property::type_DEPRECATED() const
-{
-    LUAU_ASSERT(readTy);
-    return *readTy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void Property::setType(TypeId ty)
-{
-    readTy = ty;
-    writeTy = ty;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void Property::makeShared()
-{
-    if (writeTy)
-        writeTy = readTy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Property::isShared() const
-{
-    return readTy && writeTy && readTy == writeTy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Property::isReadOnly() const
-{
-    return readTy && !writeTy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Property::isWriteOnly() const
-{
-    return !readTy && writeTy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Property::isReadWrite() const
-{
-    return readTy && writeTy;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TableType::TableType(TableState state, TypeLevel level, Scope* scope)
     : state(state)
     , level(level)
     , scope(scope)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TableType::TableType(const Props& props, const std::optional<TableIndexer>& indexer, TypeLevel level, TableState state)
     : props(props)
     , indexer(indexer)
     , state(state)
     , level(level)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TableType::TableType(const Props& props, const std::optional<TableIndexer>& indexer, TypeLevel level, Scope* scope, TableState state)
     : props(props)
@@ -781,52 +350,28 @@ TableType::TableType(const Props& props, const std::optional<TableIndexer>& inde
     , state(state)
     , level(level)
     , scope(scope)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Type* asMutable(TypeId ty)
-{
-    return const_cast<Type*>(ty);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Type::operator==(const Type& rhs) const
-{
-    SeenSet seen;
-    return areEqual(seen, *this, rhs);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool Type::operator!=(const Type& rhs) const
-{
-    SeenSet seen;
-    return !areEqual(seen, *this, rhs);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Type& Type::operator=(const TypeVariant& rhs)
-{
-    ty = rhs;
-    return *this;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Type& Type::operator=(TypeVariant&& rhs)
-{
-    ty = std::move(rhs);
-    return *this;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Type& Type::operator=(const Type& rhs)
-{
-    LUAU_ASSERT(owningArena == rhs.owningArena);
-    LUAU_ASSERT(!rhs.persistent);
-
-    reassign(rhs);
-
-    return *this;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Type Type::clone() const
-{
-    return *this;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId makeFunction(
     TypeArena& arena,
@@ -875,353 +420,94 @@ BuiltinTypes::BuiltinTypes()
     , neverTypePack(arena->addTypePack(TypePackVar{VariadicTypePack{neverType}, /*persistent*/ true}))
     , uninhabitableTypePack(arena->addTypePack(TypePackVar{TypePack{{neverType}, neverTypePack}, /*persistent*/ true}))
     , errorTypePack(arena->addTypePack(TypePackVar{ErrorTypePack{}, /*persistent*/ true}))
-{
-    freeze(*arena);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 BuiltinTypes::~BuiltinTypes()
-{
-    // Destroy the arena with the same memory management flags it was created with
-    bool prevFlag = FFlag::DebugLuauFreezeArena;
-    FFlag::DebugLuauFreezeArena.value = debugFreezeArena;
-
-    unfreeze(*arena);
-    arena.reset(nullptr);
-
-    FFlag::DebugLuauFreezeArena.value = prevFlag;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId BuiltinTypes::errorRecoveryType(TypeId guess) const
-{
-    return guess;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypePackId BuiltinTypes::errorRecoveryTypePack(TypePackId guess) const
-{
-    return guess;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void persist(TypeId ty)
-{
-    VecDeque<TypeId> queue{ty};
-
-    while (!queue.empty())
-    {
-        TypeId t = queue.front();
-        queue.pop_front();
-
-        if (t->persistent)
-            continue;
-
-        asMutable(t)->persistent = true;
-
-        if (auto btv = get<BoundType>(t))
-            queue.push_back(btv->boundTo);
-        else if (auto ftv = get<FunctionType>(t))
-        {
-            persist(ftv->argTypes);
-            persist(ftv->retTypes);
-        }
-        else if (auto ttv = get<TableType>(t))
-        {
-            LUAU_ASSERT(ttv->state != TableState::Free && ttv->state != TableState::Unsealed);
-
-            for (const auto& [_name, prop] : ttv->props)
-            {
-                if (prop.readTy)
-                    queue.push_back(*prop.readTy);
-                if (prop.writeTy)
-                    queue.push_back(*prop.writeTy);
-            }
-
-            if (ttv->indexer)
-            {
-                queue.push_back(ttv->indexer->indexType);
-                queue.push_back(ttv->indexer->indexResultType);
-            }
-        }
-        else if (auto etv = get<ExternType>(t))
-        {
-            for (const auto& [_name, prop] : etv->props)
-            {
-
-                if (prop.readTy)
-                    queue.push_back(*prop.readTy);
-                if (prop.writeTy)
-                    queue.push_back(*prop.writeTy);
-            }
-        }
-        else if (auto utv = get<UnionType>(t))
-        {
-            for (TypeId opt : utv->options)
-                queue.push_back(opt);
-        }
-        else if (auto itv = get<IntersectionType>(t))
-        {
-            for (TypeId opt : itv->parts)
-                queue.push_back(opt);
-        }
-        else if (auto mtv = get<MetatableType>(t))
-        {
-            queue.push_back(mtv->table);
-            queue.push_back(mtv->metatable);
-        }
-        else if (get<GenericType>(t) || get<AnyType>(t) || get<FreeType>(t) || get<SingletonType>(t) || get<PrimitiveType>(t) || get<NegationType>(t))
-        {
-        }
-        else if (auto tfit = get<TypeFunctionInstanceType>(t))
-        {
-            for (auto ty : tfit->typeArguments)
-                queue.push_back(ty);
-
-            for (auto tp : tfit->packArguments)
-                persist(tp);
-        }
-        else
-        {
-            LUAU_ASSERT(!"TypeId is not supported in a persist call");
-        }
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void persist(TypePackId tp)
-{
-    if (tp->persistent)
-        return;
-
-    asMutable(tp)->persistent = true;
-
-    if (auto p = get<TypePack>(tp))
-    {
-        for (TypeId ty : p->head)
-            persist(ty);
-        if (p->tail)
-            persist(*p->tail);
-    }
-    else if (auto vtp = get<VariadicTypePack>(tp))
-    {
-        persist(vtp->ty);
-    }
-    else if (get<GenericTypePack>(tp))
-    {
-    }
-    else if (auto tfitp = get<TypeFunctionInstanceTypePack>(tp))
-    {
-        for (auto ty : tfitp->typeArguments)
-            persist(ty);
-
-        for (auto tp : tfitp->packArguments)
-            persist(tp);
-    }
-    else
-    {
-        LUAU_ASSERT(!"TypePackId is not supported in a persist call");
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const TypeLevel* getLevel(TypeId ty)
-{
-    ty = follow(ty);
-
-    if (auto ftv = get<FreeType>(ty))
-        return &ftv->level;
-    else if (auto ttv = get<TableType>(ty))
-        return &ttv->level;
-    else if (auto ftv = get<FunctionType>(ty))
-        return &ftv->level;
-    else
-        return nullptr;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeLevel* getMutableLevel(TypeId ty)
-{
-    return const_cast<TypeLevel*>(getLevel(ty));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<TypeLevel> getLevel(TypePackId tp)
-{
-    tp = follow(tp);
-
-    if (auto ftv = get<FreeTypePack>(tp))
-        return ftv->level;
-    else
-        return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const Property* lookupExternTypeProp(const ExternType* cls, const Name& name)
-{
-    while (cls)
-    {
-        auto it = cls->props.find(name);
-        if (it != cls->props.end())
-            return &it->second;
-
-        if (cls->parent)
-            cls = get<ExternType>(*cls->parent);
-        else
-            return nullptr;
-
-        LUAU_ASSERT(cls);
-    }
-
-    return nullptr;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isSubclass(const ExternType* cls, const ExternType* parent)
-{
-    while (cls)
-    {
-        if (cls == parent)
-            return true;
-        else if (!cls->parent)
-            return false;
-
-        cls = get<ExternType>(*cls->parent);
-        LUAU_ASSERT(cls);
-    }
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const std::vector<TypeId>& getTypes(const UnionType* utv)
-{
-    return utv->options;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 const std::vector<TypeId>& getTypes(const IntersectionType* itv)
-{
-    return itv->parts;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 UnionTypeIterator begin(const UnionType* utv)
-{
-    return UnionTypeIterator{utv};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 UnionTypeIterator end(const UnionType* utv)
-{
-    return UnionTypeIterator{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 IntersectionTypeIterator begin(const IntersectionType* itv)
-{
-    return IntersectionTypeIterator{itv};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 IntersectionTypeIterator end(const IntersectionType* itv)
-{
-    return IntersectionTypeIterator{};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 TypeId freshType(NotNull<TypeArena> arena, NotNull<BuiltinTypes> builtinTypes, Scope* scope, Polarity polarity)
-{
-    return arena->addType(FreeType{scope, builtinTypes->neverType, builtinTypes->unknownType, polarity});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::vector<TypeId> filterMap(TypeId type, TypeIdPredicate predicate)
-{
-    type = follow(type);
-
-    if (auto utv = get<UnionType>(type))
-    {
-        std::set<TypeId> options;
-        for (TypeId option : utv)
-            if (auto out = predicate(follow(option)))
-                options.insert(*out);
-
-        return std::vector<TypeId>(options.begin(), options.end());
-    }
-    else if (auto out = predicate(type))
-        return {*out};
-
-    return {};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 static Tags* getTags(TypeId ty)
-{
-    ty = follow(ty);
-
-    if (auto ftv = getMutable<FunctionType>(ty))
-        return &ftv->tags;
-    else if (auto ttv = getMutable<TableType>(ty))
-        return &ttv->tags;
-    else if (auto etv = getMutable<ExternType>(ty))
-        return &etv->tags;
-
-    return nullptr;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void attachTag(TypeId ty, const std::string& tagName)
-{
-    if (auto tags = getTags(ty))
-        tags->push_back(tagName);
-    else
-        LUAU_ASSERT(!"This TypeId does not support tags");
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void attachTag(Property& prop, const std::string& tagName)
-{
-    prop.tags.push_back(tagName);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // We would ideally not expose this because it could cause a footgun.
 // If the Base class has a tag and you ask if Derived has that tag, it would return false.
 // Unfortunately, there's already use cases that's hard to disentangle. For now, we expose it.
 bool hasTag(const Tags& tags, const std::string& tagName)
-{
-    return std::find(tags.begin(), tags.end(), tagName) != tags.end();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool hasTag(TypeId ty, const std::string& tagName)
-{
-    ty = follow(ty);
-
-    // We special case extern types because getTags only returns a pointer to one vector of tags.
-    // But extern types has multiple vector of tags, represented throughout the hierarchy.
-    if (auto etv = get<ExternType>(ty))
-    {
-        while (etv)
-        {
-            if (hasTag(etv->tags, tagName))
-                return true;
-            else if (!etv->parent)
-                return false;
-
-            etv = get<ExternType>(*etv->parent);
-            LUAU_ASSERT(etv);
-        }
-    }
-    else if (auto tags = getTags(ty))
-        return hasTag(*tags, tagName);
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool hasTag(const Property& prop, const std::string& tagName)
-{
-    return hasTag(prop.tags, tagName);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool TypeFun::operator==(const TypeFun& rhs) const
-{
-    return type == rhs.type && typeParams == rhs.typeParams && typePackParams == rhs.typePackParams;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool GenericTypeDefinition::operator==(const GenericTypeDefinition& rhs) const
-{
-    return ty == rhs.ty && defaultValue == rhs.defaultValue;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool GenericTypePackDefinition::operator==(const GenericTypePackDefinition& rhs) const
-{
-    return tp == rhs.tp && defaultValue == rhs.defaultValue;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template<>
 LUAU_NOINLINE Unifiable::Bound<TypeId>* emplaceType<BoundType>(Type* ty, TypeId& tyArg)
-{
-    LUAU_ASSERT(ty != follow(tyArg));
-    return &ty->ty.emplace<BoundType>(tyArg);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

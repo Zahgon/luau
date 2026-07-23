@@ -13,210 +13,95 @@ static constexpr int CHUNK_SIZE = 1024;
 ObjectEmitter::ObjectEmitter(NotNull<JsonEmitter> emitter)
     : emitter(emitter)
     , finished(false)
-{
-    comma = emitter->pushComma();
-    emitter->writeRaw('{');
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ObjectEmitter::~ObjectEmitter()
-{
-    finish();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void ObjectEmitter::finish()
-{
-    if (finished)
-        return;
-
-    emitter->writeRaw('}');
-    emitter->popComma(comma);
-    finished = true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ArrayEmitter::ArrayEmitter(NotNull<JsonEmitter> emitter)
     : emitter(emitter)
     , finished(false)
-{
-    comma = emitter->pushComma();
-    emitter->writeRaw('[');
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ArrayEmitter::~ArrayEmitter()
-{
-    finish();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void ArrayEmitter::finish()
-{
-    if (finished)
-        return;
-
-    emitter->writeRaw(']');
-    emitter->popComma(comma);
-    finished = true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 JsonEmitter::JsonEmitter()
-{
-    newChunk();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::string JsonEmitter::str()
-{
-    return join(chunks, "");
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool JsonEmitter::pushComma()
-{
-    bool current = comma;
-    comma = false;
-    return current;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void JsonEmitter::popComma(bool c)
-{
-    comma = c;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void JsonEmitter::writeRaw(std::string_view sv)
-{
-    if (sv.size() > CHUNK_SIZE)
-    {
-        chunks.emplace_back(sv);
-        newChunk();
-        return;
-    }
-
-    auto& chunk = chunks.back();
-    if (chunk.size() + sv.size() < CHUNK_SIZE)
-    {
-        chunk.append(sv.data(), sv.size());
-        return;
-    }
-
-    size_t prefix = CHUNK_SIZE - chunk.size();
-    chunk.append(sv.data(), prefix);
-    newChunk();
-
-    chunks.back().append(sv.data() + prefix, sv.size() - prefix);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void JsonEmitter::writeRaw(char c)
-{
-    writeRaw(std::string_view{&c, 1});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, bool b)
-{
-    if (b)
-        emitter.writeRaw("true");
-    else
-        emitter.writeRaw("false");
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, double d)
-{
-    emitter.writeRaw(std::to_string(d));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, int i)
-{
-    emitter.writeRaw(std::to_string(i));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, long i)
-{
-    emitter.writeRaw(std::to_string(i));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, long long i)
-{
-    emitter.writeRaw(std::to_string(i));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, unsigned int i)
-{
-    emitter.writeRaw(std::to_string(i));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, unsigned long i)
-{
-    emitter.writeRaw(std::to_string(i));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, unsigned long long i)
-{
-    emitter.writeRaw(std::to_string(i));
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, std::string_view sv)
-{
-    emitter.writeRaw('\"');
-
-    for (char c : sv)
-    {
-        if (c == '"')
-            emitter.writeRaw("\\\"");
-        else if (c == '\\')
-            emitter.writeRaw("\\\\");
-        else if (c == '\n')
-            emitter.writeRaw("\\n");
-        else if (c < ' ')
-            emitter.writeRaw(format("\\u%04x", c));
-        else
-            emitter.writeRaw(c);
-    }
-
-    emitter.writeRaw('\"');
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, char c)
-{
-    write(emitter, std::string_view{&c, 1});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, const char* str)
-{
-    write(emitter, std::string_view{str, strlen(str)});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, const std::string& str)
-{
-    write(emitter, std::string_view{str});
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, std::nullptr_t)
-{
-    emitter.writeRaw("null");
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void write(JsonEmitter& emitter, std::nullopt_t)
-{
-    emitter.writeRaw("null");
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void JsonEmitter::writeComma()
-{
-    if (comma)
-        writeRaw(',');
-    else
-        comma = true;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ObjectEmitter JsonEmitter::writeObject()
-{
-    return ObjectEmitter{NotNull(this)};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ArrayEmitter JsonEmitter::writeArray()
-{
-    return ArrayEmitter{NotNull(this)};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void JsonEmitter::newChunk()
-{
-    chunks.emplace_back();
-    chunks.back().reserve(CHUNK_SIZE);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau::Json

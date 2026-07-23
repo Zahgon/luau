@@ -6,63 +6,24 @@ namespace Luau
 {
 
 RefinementId RefinementArena::variadic(const std::vector<RefinementId>& refis)
-{
-    bool hasRefinements = false;
-    for (RefinementId r : refis)
-        hasRefinements |= bool(r);
-
-    if (!hasRefinements)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Variadic{refis})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RefinementId RefinementArena::negation(RefinementId refinement)
-{
-    if (!refinement)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Negation{refinement})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RefinementId RefinementArena::conjunction(RefinementId lhs, RefinementId rhs)
-{
-    if (!lhs && !rhs)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Conjunction{lhs, rhs})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RefinementId RefinementArena::disjunction(RefinementId lhs, RefinementId rhs)
-{
-    if (!lhs && !rhs)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Disjunction{lhs, rhs})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RefinementId RefinementArena::equivalence(RefinementId lhs, RefinementId rhs)
-{
-    if (!lhs && !rhs)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Equivalence{lhs, rhs})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RefinementId RefinementArena::proposition(const RefinementKey* key, TypeId discriminantTy)
-{
-    if (!key)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Proposition{key, discriminantTy, false})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RefinementId RefinementArena::implicitProposition(const RefinementKey* key, TypeId discriminantTy)
-{
-    if (!key)
-        return nullptr;
-
-    return NotNull{allocator.allocate(Proposition{key, discriminantTy, true})};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

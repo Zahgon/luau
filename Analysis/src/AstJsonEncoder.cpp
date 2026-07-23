@@ -20,1561 +20,465 @@ struct AstJsonEncoder : public AstVisitor
     bool comma = false;
 
     AstJsonEncoder()
-    {
-        newChunk();
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     std::string str()
-    {
-        return join(chunks, "");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool pushComma()
-    {
-        bool c = comma;
-        comma = false;
-        return c;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void popComma(bool c)
-    {
-        comma = c;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void newChunk()
-    {
-        chunks.emplace_back();
-        chunks.back().reserve(CHUNK_SIZE);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void appendChunk(std::string_view sv)
-    {
-        if (sv.size() > CHUNK_SIZE)
-        {
-            chunks.emplace_back(sv);
-            newChunk();
-            return;
-        }
-
-        auto& chunk = chunks.back();
-        if (chunk.size() + sv.size() < CHUNK_SIZE)
-        {
-            chunk.append(sv.data(), sv.size());
-            return;
-        }
-
-        size_t prefix = CHUNK_SIZE - chunk.size();
-        chunk.append(sv.data(), prefix);
-        newChunk();
-
-        chunks.back().append(sv.data() + prefix, sv.size() - prefix);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void writeRaw(std::string_view sv)
-    {
-        appendChunk(sv);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void writeRaw(char c)
-    {
-        writeRaw(std::string_view{&c, 1});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void writeType(std::string_view propValue)
-    {
-        write("type", propValue);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename T>
     void write(std::string_view propName, const T& value)
-    {
-        if (comma)
-            writeRaw(",");
-        comma = true;
-        writeRaw("\"");
-        writeRaw(propName);
-        writeRaw("\":");
-        write(value);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(bool b)
-    {
-        if (b)
-            writeRaw("true");
-        else
-            writeRaw("false");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(double d)
-    {
-        switch (fpclassify(d))
-        {
-        case FP_INFINITE:
-            if (d < 0)
-                writeRaw("-Infinity");
-            else
-                writeRaw("Infinity");
-            break;
-
-        case FP_NAN:
-            writeRaw("NaN");
-            break;
-
-        case FP_NORMAL:
-        case FP_SUBNORMAL:
-        case FP_ZERO:
-        default:
-            char b[32];
-            snprintf(b, sizeof(b), "%.17g", d);
-            writeRaw(b);
-            break;
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void writeString(std::string_view sv)
-    {
-        // TODO escape more accurately?
-        writeRaw("\"");
-
-        for (char c : sv)
-        {
-            if (c == '"')
-                writeRaw("\\\"");
-            else if (c == '\\')
-                writeRaw("\\\\");
-            else if (c < ' ')
-                writeRaw(format("\\u%04x", c));
-            else if (c == '\n')
-                writeRaw("\\n");
-            else
-                writeRaw(c);
-        }
-
-        writeRaw("\"");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(char c)
-    {
-        writeString(std::string_view(&c, 1));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(int i)
-    {
-        writeRaw(std::to_string(i));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(long i)
-    {
-        writeRaw(std::to_string(i));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(long long i)
-    {
-        writeRaw(std::to_string(i));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(unsigned int i)
-    {
-        writeRaw(std::to_string(i));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(unsigned long i)
-    {
-        writeRaw(std::to_string(i));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(unsigned long long i)
-    {
-        writeRaw(std::to_string(i));
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(std::nullptr_t)
-    {
-        writeRaw("null");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(std::string_view str)
-    {
-        writeString(str);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(std::optional<AstName> name)
-    {
-        if (name)
-            write(*name);
-        else
-            writeRaw("null");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(AstName name)
-    {
-        writeString(name.value ? name.value : "");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(std::optional<AstArgumentName> name)
-    {
-        if (name)
-            write(*name);
-        else
-            writeRaw("null");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     void write(AstArgumentName name)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        writeType("AstArgumentName");
-        write("name", name.first);
-        write("location", name.second);
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const Position& position)
-    {
-        write(position.line);
-        writeRaw(",");
-        write(position.column);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const Location& location)
-    {
-        writeRaw("\"");
-        write(location.begin);
-        writeRaw(" - ");
-        write(location.end);
-        writeRaw("\"");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(AstLocal* local)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        if (local->annotation != nullptr)
-            write("luauType", local->annotation);
-        else
-            write("luauType", nullptr);
-        write("name", local->name);
-        write("isConst", local->isConst);
-        writeType("AstLocal");
-        write("location", local->location);
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void writeNode(AstNode* node)
-    {
-        write("location", node->location);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename F>
     void writeNode(AstNode* node, std::string_view name, F&& f)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        writeType(name);
-        writeNode(node);
-        f();
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(AstNode* node)
-    {
-        node->visit(this);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprGroup* node)
-    {
-        writeNode(
-            node,
-            "AstExprGroup",
-            [&]()
-            {
-                write("expr", node->expr);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprConstantNil* node)
-    {
-        writeNode(node, "AstExprConstantNil", []() {});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprConstantBool* node)
-    {
-        writeNode(
-            node,
-            "AstExprConstantBool",
-            [&]()
-            {
-                write("value", node->value);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprConstantNumber* node)
-    {
-        writeNode(
-            node,
-            "AstExprConstantNumber",
-            [&]()
-            {
-                write("value", node->value);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprConstantInteger* node)
-    {
-        writeNode(
-            node,
-            "AstExprConstantInteger",
-            [&]()
-            {
-                write("value", node->value);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprConstantString* node)
-    {
-        writeNode(
-            node,
-            "AstExprConstantString",
-            [&]()
-            {
-                write("value", node->value);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprLocal* node)
-    {
-        writeNode(
-            node,
-            "AstExprLocal",
-            [&]()
-            {
-                write("local", node->local);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprGlobal* node)
-    {
-        writeNode(
-            node,
-            "AstExprGlobal",
-            [&]()
-            {
-                write("global", node->name);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprVarargs* node)
-    {
-        writeNode(node, "AstExprVarargs", []() {});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename T>
     void write(AstArray<T> arr)
-    {
-        writeRaw("[");
-        bool comma = false;
-        for (const auto& a : arr)
-        {
-            if (comma)
-                writeRaw(",");
-            else
-                comma = true;
-
-            write(a);
-        }
-        writeRaw("]");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(AstArray<char> arr)
-    {
-        write(std::string_view{arr.data, arr.size});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
 #define PROP(prop) write(#prop, node->prop)
 
     void write(class AstExprCall* node)
-    {
-        writeNode(
-            node,
-            "AstExprCall",
-            [&]()
-            {
-                PROP(func);
-                PROP(args);
-                PROP(self);
-                PROP(argLocation);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprIndexName* node)
-    {
-        writeNode(
-            node,
-            "AstExprIndexName",
-            [&]()
-            {
-                PROP(expr);
-                PROP(index);
-                PROP(indexLocation);
-                PROP(op);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprIndexExpr* node)
-    {
-        writeNode(
-            node,
-            "AstExprIndexExpr",
-            [&]()
-            {
-                PROP(expr);
-                PROP(index);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprFunction* node)
-    {
-        writeNode(
-            node,
-            "AstExprFunction",
-            [&]()
-            {
-                PROP(attributes);
-                PROP(generics);
-                PROP(genericPacks);
-                if (node->self)
-                    PROP(self);
-                PROP(args);
-                if (node->returnAnnotation)
-                    PROP(returnAnnotation);
-                PROP(vararg);
-                PROP(varargLocation);
-                if (node->varargAnnotation)
-                    PROP(varargAnnotation);
-
-                PROP(body);
-                PROP(functionDepth);
-                PROP(debugname);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const std::optional<AstTypeList>& typeList)
-    {
-        if (typeList)
-            write(*typeList);
-        else
-            writeRaw("null");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const AstTypeList& typeList)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        writeType("AstTypeList");
-        write("types", typeList.types);
-        if (typeList.tailType)
-            write("tailType", typeList.tailType);
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstGenericType* genericType)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        writeType("AstGenericType");
-        write("name", genericType->name);
-        if (genericType->defaultValue)
-            write("luauType", genericType->defaultValue);
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstGenericTypePack* genericTypePack)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        writeType("AstGenericTypePack");
-        write("name", genericTypePack->name);
-        if (genericTypePack->defaultValue)
-            write("luauType", genericTypePack->defaultValue);
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(AstExprTable::Item::Kind kind)
-    {
-        switch (kind)
-        {
-        case AstExprTable::Item::Kind::List:
-            return writeString("item");
-        case AstExprTable::Item::Kind::Record:
-            return writeString("record");
-        case AstExprTable::Item::Kind::General:
-            return writeString("general");
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const AstExprTable::Item& item)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        writeType("AstExprTableItem");
-        write("kind", item.kind);
-        switch (item.kind)
-        {
-        case AstExprTable::Item::Kind::List:
-            write("value", item.value);
-            break;
-        default:
-            write("key", item.key);
-            write("value", item.value);
-            break;
-        }
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprIfElse* node)
-    {
-        writeNode(
-            node,
-            "AstExprIfElse",
-            [&]()
-            {
-                PROP(condition);
-                PROP(hasThen);
-                PROP(trueExpr);
-                PROP(hasElse);
-                PROP(falseExpr);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprInterpString* node)
-    {
-        writeNode(
-            node,
-            "AstExprInterpString",
-            [&]()
-            {
-                PROP(strings);
-                PROP(expressions);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprTable* node)
-    {
-        writeNode(
-            node,
-            "AstExprTable",
-            [&]()
-            {
-                PROP(items);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(AstExprUnary::Op op)
-    {
-        switch (op)
-        {
-        case AstExprUnary::Op::Not:
-            return writeString("Not");
-        case AstExprUnary::Op::Minus:
-            return writeString("Minus");
-        case AstExprUnary::Op::Len:
-            return writeString("Len");
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprUnary* node)
-    {
-        writeNode(
-            node,
-            "AstExprUnary",
-            [&]()
-            {
-                PROP(op);
-                PROP(expr);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(AstExprBinary::Op op)
-    {
-        switch (op)
-        {
-        case AstExprBinary::Add:
-            return writeString("Add");
-        case AstExprBinary::Sub:
-            return writeString("Sub");
-        case AstExprBinary::Mul:
-            return writeString("Mul");
-        case AstExprBinary::Div:
-            return writeString("Div");
-        case AstExprBinary::FloorDiv:
-            return writeString("FloorDiv");
-        case AstExprBinary::Mod:
-            return writeString("Mod");
-        case AstExprBinary::Pow:
-            return writeString("Pow");
-        case AstExprBinary::Concat:
-            return writeString("Concat");
-        case AstExprBinary::CompareNe:
-            return writeString("CompareNe");
-        case AstExprBinary::CompareEq:
-            return writeString("CompareEq");
-        case AstExprBinary::CompareLt:
-            return writeString("CompareLt");
-        case AstExprBinary::CompareLe:
-            return writeString("CompareLe");
-        case AstExprBinary::CompareGt:
-            return writeString("CompareGt");
-        case AstExprBinary::CompareGe:
-            return writeString("CompareGe");
-        case AstExprBinary::And:
-            return writeString("And");
-        case AstExprBinary::Or:
-            return writeString("Or");
-        default:
-            LUAU_ASSERT(!"Unknown Op");
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprBinary* node)
-    {
-        writeNode(
-            node,
-            "AstExprBinary",
-            [&]()
-            {
-                PROP(op);
-                PROP(left);
-                PROP(right);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprTypeAssertion* node)
-    {
-        writeNode(
-            node,
-            "AstExprTypeAssertion",
-            [&]()
-            {
-                PROP(expr);
-                PROP(annotation);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstExprError* node)
-    {
-        writeNode(
-            node,
-            "AstExprError",
-            [&]()
-            {
-                PROP(expressions);
-                PROP(messageIndex);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatBlock* node)
-    {
-        writeNode(
-            node,
-            "AstStatBlock",
-            [&]()
-            {
-                writeRaw(",\"hasEnd\":");
-                write(node->hasEnd);
-                writeRaw(",\"body\":[");
-                bool comma = false;
-                for (AstStat* stat : node->body)
-                {
-                    if (comma)
-                        writeRaw(",");
-                    else
-                        comma = true;
-
-                    write(stat);
-                }
-                writeRaw("]");
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatIf* node)
-    {
-        writeNode(
-            node,
-            "AstStatIf",
-            [&]()
-            {
-                PROP(condition);
-                PROP(thenbody);
-                if (node->elsebody)
-                    PROP(elsebody);
-                write("hasThen", node->thenLocation.has_value());
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatWhile* node)
-    {
-        writeNode(
-            node,
-            "AstStatWhile",
-            [&]()
-            {
-                PROP(condition);
-                PROP(body);
-                PROP(hasDo);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatRepeat* node)
-    {
-        writeNode(
-            node,
-            "AstStatRepeat",
-            [&]()
-            {
-                PROP(condition);
-                PROP(body);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatBreak* node)
-    {
-        writeNode(node, "AstStatBreak", []() {});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatContinue* node)
-    {
-        writeNode(node, "AstStatContinue", []() {});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatReturn* node)
-    {
-        writeNode(
-            node,
-            "AstStatReturn",
-            [&]()
-            {
-                PROP(list);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatExpr* node)
-    {
-        writeNode(
-            node,
-            "AstStatExpr",
-            [&]()
-            {
-                PROP(expr);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatLocal* node)
-    {
-        writeNode(
-            node,
-            "AstStatLocal",
-            [&]()
-            {
-                PROP(vars);
-                PROP(values);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatFor* node)
-    {
-        writeNode(
-            node,
-            "AstStatFor",
-            [&]()
-            {
-                PROP(var);
-                PROP(from);
-                PROP(to);
-                if (node->step)
-                    PROP(step);
-                PROP(body);
-                PROP(hasDo);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatForIn* node)
-    {
-        writeNode(
-            node,
-            "AstStatForIn",
-            [&]()
-            {
-                PROP(vars);
-                PROP(values);
-                PROP(body);
-                PROP(hasIn);
-                PROP(hasDo);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatAssign* node)
-    {
-        writeNode(
-            node,
-            "AstStatAssign",
-            [&]()
-            {
-                PROP(vars);
-                PROP(values);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatCompoundAssign* node)
-    {
-        writeNode(
-            node,
-            "AstStatCompoundAssign",
-            [&]()
-            {
-                PROP(op);
-                PROP(var);
-                PROP(value);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatFunction* node)
-    {
-        writeNode(
-            node,
-            "AstStatFunction",
-            [&]()
-            {
-                PROP(name);
-                PROP(func);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatLocalFunction* node)
-    {
-        writeNode(
-            node,
-            "AstStatLocalFunction",
-            [&]()
-            {
-                PROP(name);
-                PROP(func);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatTypeAlias* node)
-    {
-        writeNode(
-            node,
-            "AstStatTypeAlias",
-            [&]()
-            {
-                PROP(name);
-                PROP(generics);
-                PROP(genericPacks);
-                write("value", node->type);
-                PROP(exported);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatDeclareFunction* node)
-    {
-        writeNode(
-            node,
-            "AstStatDeclareFunction",
-            [&]()
-            {
-                PROP(attributes);
-                PROP(name);
-                PROP(nameLocation);
-                PROP(params);
-                PROP(paramNames);
-                PROP(vararg);
-                PROP(varargLocation);
-                PROP(retTypes);
-                PROP(generics);
-                PROP(genericPacks);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatDeclareGlobal* node)
-    {
-        writeNode(
-            node,
-            "AstStatDeclareGlobal",
-            [&]()
-            {
-                PROP(name);
-                PROP(nameLocation);
-                PROP(type);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const AstDeclaredExternTypeProperty& prop)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-        write("name", prop.name);
-        write("nameLocation", prop.nameLocation);
-        writeType("AstDeclaredClassProp");
-        write("luauType", prop.ty);
-        write("location", prop.location);
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatDeclareExternType* node)
-    {
-        writeNode(
-            node,
-            "AstStatDeclareClass",
-            [&]()
-            {
-                PROP(name);
-                if (node->superName)
-                    write("superName", *node->superName);
-                PROP(props);
-                PROP(indexer);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstStatError* node)
-    {
-        writeNode(
-            node,
-            "AstStatError",
-            [&]()
-            {
-                PROP(expressions);
-                PROP(statements);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(struct AstTypeOrPack node)
-    {
-        if (node.type)
-            write(node.type);
-        else
-            write(node.typePack);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeReference* node)
-    {
-        writeNode(
-            node,
-            "AstTypeReference",
-            [&]()
-            {
-                if (node->prefix)
-                    PROP(prefix);
-                if (node->prefixLocation)
-                    write("prefixLocation", *node->prefixLocation);
-                if (FFlag::LuauTrackPrefixLocal && node->prefixLocal)
-                    write("prefixLocal", node->prefixLocal);
-                PROP(name);
-                PROP(nameLocation);
-                PROP(parameters);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(const AstTableProp& prop)
-    {
-        writeRaw("{");
-        bool c = pushComma();
-
-        write("name", prop.name);
-        writeType("AstTableProp");
-        write("location", prop.location);
-        write("propType", prop.type);
-
-        popComma(c);
-        writeRaw("}");
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeTable* node)
-    {
-        writeNode(
-            node,
-            "AstTypeTable",
-            [&]()
-            {
-                PROP(props);
-                PROP(indexer);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(struct AstTableIndexer* indexer)
-    {
-        if (indexer)
-        {
-            writeRaw("{");
-            bool c = pushComma();
-            write("location", indexer->location);
-            write("indexType", indexer->indexType);
-            write("resultType", indexer->resultType);
-            popComma(c);
-            writeRaw("}");
-        }
-        else
-        {
-            writeRaw("null");
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeFunction* node)
-    {
-        writeNode(
-            node,
-            "AstTypeFunction",
-            [&]()
-            {
-                PROP(attributes);
-                PROP(generics);
-                PROP(genericPacks);
-                PROP(argTypes);
-                PROP(argNames);
-                PROP(returnTypes);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeTypeof* node)
-    {
-        writeNode(
-            node,
-            "AstTypeTypeof",
-            [&]()
-            {
-                PROP(expr);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeOptional* node)
-    {
-        writeNode(node, "AstTypeOptional", [&]() {});
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeUnion* node)
-    {
-        writeNode(
-            node,
-            "AstTypeUnion",
-            [&]()
-            {
-                PROP(types);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeIntersection* node)
-    {
-        writeNode(
-            node,
-            "AstTypeIntersection",
-            [&]()
-            {
-                PROP(types);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypeError* node)
-    {
-        writeNode(
-            node,
-            "AstTypeError",
-            [&]()
-            {
-                PROP(types);
-                PROP(messageIndex);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypePackExplicit* node)
-    {
-        writeNode(
-            node,
-            "AstTypePackExplicit",
-            [&]()
-            {
-                PROP(typeList);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypePackVariadic* node)
-    {
-        writeNode(
-            node,
-            "AstTypePackVariadic",
-            [&]()
-            {
-                PROP(variadicType);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstTypePackGeneric* node)
-    {
-        writeNode(
-            node,
-            "AstTypePackGeneric",
-            [&]()
-            {
-                PROP(genericName);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void write(class AstAttr* node)
-    {
-        writeNode(
-            node,
-            "AstAttr",
-            [&]()
-            {
-                write("name", node->name);
-            }
-        );
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeGroup* node) override
-    {
-        writeNode(
-            node,
-            "AstTypeGroup",
-            [&]()
-            {
-                write("inner", node->type);
-            }
-        );
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeSingletonBool* node) override
-    {
-        writeNode(
-            node,
-            "AstTypeSingletonBool",
-            [&]()
-            {
-                write("value", node->value);
-            }
-        );
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeSingletonString* node) override
-    {
-        writeNode(
-            node,
-            "AstTypeSingletonString",
-            [&]()
-            {
-                write("value", node->value);
-            }
-        );
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprGroup* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprConstantNil* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprConstantBool* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprConstantNumber* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprConstantInteger* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprConstantString* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprIfElse* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprInterpString* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprLocal* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprGlobal* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprVarargs* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprCall* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprIndexName* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprIndexExpr* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprFunction* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprTable* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprUnary* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprBinary* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprTypeAssertion* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstExprError* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatBlock* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatIf* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatWhile* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatRepeat* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatBreak* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatContinue* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatReturn* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatExpr* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatLocal* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatFor* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatForIn* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatAssign* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatCompoundAssign* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatFunction* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatLocalFunction* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatTypeAlias* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatDeclareFunction* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatDeclareGlobal* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatDeclareExternType* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstStatError* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeReference* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeTable* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeFunction* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeTypeof* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeOptional* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeUnion* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeIntersection* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypeError* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypePack* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypePackExplicit* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypePackVariadic* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(class AstTypePackGeneric* node) override
-    {
-        write(node);
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void writeComments(std::vector<Comment> commentLocations)
-    {
-        bool commentComma = false;
-        for (Comment comment : commentLocations)
-        {
-            if (commentComma)
-            {
-                writeRaw(",");
-            }
-            else
-            {
-                commentComma = true;
-            }
-            writeRaw("{");
-            bool c = pushComma();
-            switch (comment.type)
-            {
-            case Lexeme::Comment:
-                writeType("Comment");
-                break;
-            case Lexeme::BlockComment:
-                writeType("BlockComment");
-                break;
-            case Lexeme::BrokenComment:
-                writeType("BrokenComment");
-                break;
-            default:
-                break;
-            }
-            write("location", comment.location);
-            popComma(c);
-            writeRaw("}");
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 std::string toJson(AstNode* node)
-{
-    AstJsonEncoder encoder;
-    node->visit(&encoder);
-    return encoder.str();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::string toJson(AstNode* node, const std::vector<Comment>& commentLocations)
-{
-    AstJsonEncoder encoder;
-    encoder.writeRaw(R"({"root":)");
-    node->visit(&encoder);
-    encoder.writeRaw(R"(,"commentLocations":[)");
-    encoder.writeComments(commentLocations);
-    encoder.writeRaw("]}");
-    return encoder.str();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

@@ -55,16 +55,12 @@ struct Identifier
 };
 
 bool operator==(const Identifier& lhs, const Identifier& rhs)
-{
-    return lhs.name == rhs.name && lhs.ctx == rhs.ctx;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 struct IdentifierHash
 {
     size_t operator()(const Identifier& ident) const
-    {
-        return std::hash<std::string>()(ident.name) ^ std::hash<const void*>()(ident.ctx);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct Node;
@@ -83,8 +79,7 @@ struct Node : Arcs
     Node(const std::optional<Identifier>& name, AstStat* el)
         : name(name)
         , element(el)
-    {
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 using NodeQueue = std::deque<std::unique_ptr<Node>>;
@@ -93,109 +88,43 @@ using NodeList = std::list<std::unique_ptr<Node>>;
 std::optional<Identifier> mkName(const AstExpr& expr);
 
 Identifier mkName(const AstLocal& local)
-{
-    return {local.name.value, &local};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstExprLocal& local)
-{
-    return mkName(*local.local);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstExprGlobal& global)
-{
-    return {global.name.value, nullptr};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstName& name)
-{
-    return {name.value, nullptr};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<Identifier> mkName(const AstExprIndexName& expr)
-{
-    auto lhs = mkName(*expr.expr);
-    if (lhs)
-    {
-        std::string s = std::move(lhs->name);
-        s += ".";
-        s += expr.index.value;
-        return Identifier{std::move(s), lhs->ctx};
-    }
-    else
-        return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstExprError& expr)
-{
-    return {format("error#%d", expr.messageIndex), nullptr};
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<Identifier> mkName(const AstExpr& expr)
-{
-    if (auto l = expr.as<AstExprLocal>())
-        return mkName(*l);
-    else if (auto g = expr.as<AstExprGlobal>())
-        return mkName(*g);
-    else if (auto i = expr.as<AstExprIndexName>())
-        return mkName(*i);
-    else if (auto e = expr.as<AstExprError>())
-        return mkName(*e);
-
-    return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstStatFunction& function)
-{
-    auto name = mkName(*function.name);
-    LUAU_ASSERT(bool(name));
-    if (!name)
-        throw InternalCompilerError("Internal error: Function declaration has a bad name");
-
-    return *name;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstStatLocalFunction& function)
-{
-    return mkName(*function.name);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<Identifier> mkName(const AstStatAssign& assign)
-{
-    if (assign.vars.size != 1)
-        return std::nullopt;
-
-    return mkName(*assign.vars.data[0]);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<Identifier> mkName(const AstStatLocal& local)
-{
-    if (local.vars.size != 1)
-        return std::nullopt;
-
-    return mkName(*local.vars.data[0]);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 Identifier mkName(const AstStatTypeAlias& typealias)
-{
-    return mkName(typealias.name);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 std::optional<Identifier> mkName(AstStat* const el)
-{
-    if (auto function = el->as<AstStatFunction>())
-        return mkName(*function);
-    else if (auto function = el->as<AstStatLocalFunction>())
-        return mkName(*function);
-    else if (auto assign = el->as<AstStatAssign>())
-        return mkName(*assign);
-    else if (auto local = el->as<AstStatLocal>())
-        return mkName(*local);
-    else if (auto typealias = el->as<AstStatTypeAlias>())
-        return mkName(*typealias);
-
-    return std::nullopt;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 struct ArcCollector : public AstVisitor
 {
@@ -208,100 +137,44 @@ struct ArcCollector : public AstVisitor
         : queue(queue)
         , map(Identifier{std::string{}, 0})
         , currentArc(nullptr)
-    {
-        for (const auto& node : queue)
-        {
-            if (node->name && !map.contains(*node->name))
-                map[*node->name] = node.get();
-        }
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Adds a dependency from the current node to the named node.
     void add(const Identifier& name)
-    {
-        Node** it = map.find(name);
-        if (it == nullptr)
-            return;
-
-        Node* n = *it;
-
-        if (n == currentArc)
-            return;
-
-        n->provides.insert(currentArc);
-        currentArc->depends.insert(n);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExprGlobal* node) override
-    {
-        add(mkName(*node));
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExprLocal* node) override
-    {
-        add(mkName(*node));
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExprIndexName* node) override
-    {
-        auto name = mkName(*node);
-        if (name)
-            add(*name);
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstStatFunction* node) override
-    {
-        auto name = mkName(*node->name);
-        if (!name)
-            throw InternalCompilerError("Internal error: AstStatFunction has a bad name");
-
-        add(*name);
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstStatLocalFunction* node) override
-    {
-        add(mkName(*node->name));
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstStatAssign* node) override
-    {
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstStatTypeAlias* node) override
-    {
-        add(mkName(*node));
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstType* node) override
-    {
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstTypeReference* node) override
-    {
-        add(mkName(node->name));
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstTypeTypeof* node) override
-    {
-        std::optional<Identifier> name = mkName(*node->expr);
-        if (name)
-            add(*name);
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstTypePack* node) override
-    {
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct ContainsFunctionCall : public AstVisitor
@@ -312,274 +185,60 @@ struct ContainsFunctionCall : public AstVisitor
     ContainsFunctionCall() = default;
     explicit ContainsFunctionCall(bool alsoReturn)
         : alsoReturn(alsoReturn)
-    {
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExpr*) override
-    {
-        return !result; // short circuit if result is true
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExprCall*) override
-    {
-        result = true;
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstStatForIn*) override
-    {
-        // for in loops perform an implicit function call as part of the iterator protocol
-        result = true;
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstStatReturn* stat) override
-    {
-        if (alsoReturn)
-        {
-            result = true;
-            return false;
-        }
-        else
-            return AstVisitor::visit(stat);
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstExprFunction*) override
-    {
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool visit(AstStatFunction*) override
-    {
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool visit(AstStatLocalFunction*) override
-    {
-        return false;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool visit(AstType* ta) override
-    {
-        return true;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 bool isToposortableNode(const AstStat& stat)
-{
-    return isFunction(stat) || stat.is<AstStatTypeAlias>();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool containsToposortableNode(const std::vector<AstStat*>& block)
-{
-    for (AstStat* stat : block)
-        if (isToposortableNode(*stat))
-            return true;
-
-    return false;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isBlockTerminator(const AstStat& stat)
-{
-    return stat.is<AstStatReturn>() || stat.is<AstStatBreak>() || stat.is<AstStatContinue>();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Clip arcs to and from the node
 void prune(Node* next)
-{
-    for (const auto& node : next->provides)
-    {
-        auto it = node->depends.find(next);
-        LUAU_ASSERT(it != node->depends.end());
-        node->depends.erase(it);
-    }
-
-    for (const auto& node : next->depends)
-    {
-        auto it = node->provides.find(next);
-        LUAU_ASSERT(it != node->provides.end());
-        node->provides.erase(it);
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Drain Q until the target's depends arcs are satisfied.  target is always added to the result.
 void drain(NodeList& Q, std::vector<AstStat*>& result, Node* target)
-{
-    // Trying to toposort a subgraph is a pretty big hassle. :(
-    // Some of the nodes in .depends and .provides aren't present in our subgraph
-
-    std::map<Node*, Arcs> allArcs;
-
-    for (auto& node : Q)
-    {
-        // Copy the connectivity information but filter out any provides or depends arcs that are not in Q
-        Arcs& arcs = allArcs[node.get()];
-
-        DenseHashSet<Node*> elements{nullptr};
-        for (const auto& q : Q)
-            elements.insert(q.get());
-
-        for (Node* node : node->depends)
-        {
-            if (elements.contains(node))
-                arcs.depends.insert(node);
-        }
-        for (Node* node : node->provides)
-        {
-            if (elements.contains(node))
-                arcs.provides.insert(node);
-        }
-    }
-
-    while (!Q.empty())
-    {
-        if (target && target->depends.empty())
-        {
-            prune(target);
-            result.push_back(target->element);
-            return;
-        }
-
-        std::unique_ptr<Node> nextNode;
-
-        for (auto iter = Q.begin(); iter != Q.end(); ++iter)
-        {
-            if (isBlockTerminator(*iter->get()->element))
-                continue;
-
-            LUAU_ASSERT(allArcs.end() != allArcs.find(iter->get()));
-            const Arcs& arcs = allArcs[iter->get()];
-
-            if (arcs.depends.empty())
-            {
-                nextNode = std::move(*iter);
-                Q.erase(iter);
-                break;
-            }
-        }
-
-        if (!nextNode)
-        {
-            // We've hit a cycle or a terminator. Pick an arbitrary node.
-            nextNode = std::move(Q.front());
-            Q.pop_front();
-        }
-
-        for (const auto& node : nextNode->provides)
-        {
-            auto it = allArcs.find(node);
-            if (allArcs.end() != it)
-            {
-                auto i2 = it->second.depends.find(nextNode.get());
-                LUAU_ASSERT(i2 != it->second.depends.end());
-                it->second.depends.erase(i2);
-            }
-        }
-
-        for (const auto& node : nextNode->depends)
-        {
-            auto it = allArcs.find(node);
-            if (allArcs.end() != it)
-            {
-                auto i2 = it->second.provides.find(nextNode.get());
-                LUAU_ASSERT(i2 != it->second.provides.end());
-                it->second.provides.erase(i2);
-            }
-        }
-
-        prune(nextNode.get());
-        result.push_back(nextNode->element);
-    }
-
-    if (target)
-    {
-        prune(target);
-        result.push_back(target->element);
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace detail
 
 bool containsFunctionCall(const AstStat& stat)
-{
-    detail::ContainsFunctionCall cfc;
-    const_cast<AstStat&>(stat).visit(&cfc);
-    return cfc.result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool containsFunctionCallOrReturn(const AstStat& stat)
-{
-    detail::ContainsFunctionCall cfc{true};
-    const_cast<AstStat&>(stat).visit(&cfc);
-    return cfc.result;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool isFunction(const AstStat& stat)
-{
-    return stat.is<AstStatFunction>() || stat.is<AstStatLocalFunction>();
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 void toposort(std::vector<AstStat*>& stats)
-{
-    using namespace detail;
-
-    if (stats.empty())
-        return;
-
-    if (!containsToposortableNode(stats))
-        return;
-
-    std::vector<AstStat*> result;
-    result.reserve(stats.size());
-
-    NodeQueue nodes;
-    NodeList Q;
-
-    for (AstStat* stat : stats)
-        nodes.push_back(std::unique_ptr<Node>(new Node(mkName(stat), stat)));
-
-    ArcCollector collector{nodes};
-
-    for (const auto& node : nodes)
-    {
-        collector.currentArc = node.get();
-        node->element->visit(&collector);
-    }
-
-    {
-        auto it = nodes.begin();
-        auto prev = it;
-
-        while (it != nodes.end())
-        {
-            if (it != prev && !isToposortableNode(*(*it)->element))
-            {
-                (*it)->depends.insert(prev->get());
-                (*prev)->provides.insert(it->get());
-                prev = it;
-            }
-            ++it;
-        }
-    }
-
-    while (!nodes.empty())
-    {
-        Node* next = nodes.front().get();
-
-        if (next->depends.empty() && !isBlockTerminator(*next->element))
-        {
-            prune(next);
-            result.push_back(next->element);
-        }
-        else if (!containsFunctionCall(*next->element))
-            Q.push_back(std::move(nodes.front()));
-        else
-            drain(Q, result, next);
-
-        nodes.pop_front();
-    }
-
-    drain(Q, result, nullptr);
-
-    std::swap(stats, result);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau

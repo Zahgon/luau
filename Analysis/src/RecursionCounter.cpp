@@ -8,43 +8,24 @@ namespace Luau
 
 RecursionLimitException::RecursionLimitException(const std::string& system)
     : InternalCompilerError("Internal recursion counter limit exceeded in " + system)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RecursionCounter::RecursionCounter(int* count)
     : count(count)
-{
-    ++(*count);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RecursionCounter::~RecursionCounter()
-{
-    LUAU_ASSERT(*count > 0);
-    --(*count);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 RecursionLimiter::RecursionLimiter(const std::string& system, int* count, int limit)
     : RecursionCounter(count)
-{
-    if (!nativeStackGuard.isOk())
-    {
-        throw InternalCompilerError("Stack overflow in " + system);
-    }
-
-    if (limit > 0 && *count > limit)
-    {
-        throw RecursionLimitException(system);
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 NonExceptionalRecursionLimiter::NonExceptionalRecursionLimiter(int* count)
     : RecursionCounter(count)
-{
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 bool NonExceptionalRecursionLimiter::isOk(int limit) const
-{
-    return nativeStackGuard.isOk() && !(limit > 0 && *count > limit);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace Luau
